@@ -8,7 +8,7 @@
 
 ### 1. 安装 Skill
 
-[下载 ZIP](https://github.com/higbird/code-cdoe-skill/archive/refs/heads/main.zip) 并解压，将解压后的 `code-cdoe-skill-main` 改名为 `code-cdoe-skill`，整个文件夹放到所用客户端的技能目录。安装后应能直接找到 `code-cdoe-skill/SKILL.md`，不要多套一层同名文件夹。
+[下载 ZIP](https://github.com/Lbirds/code-cdoe-skill/raw/refs/heads/main/downloads/code-cdoe-skill.zip) 后，直接解压到所用客户端的技能目录。压缩包内已包含 `code-cdoe-skill` 文件夹，无需改名。解压后应能在技能目录下直接找到 `code-cdoe-skill/SKILL.md`。
 
 | 客户端 | 默认个人安装位置 | 在对话中调用 |
 |---|---|---|
