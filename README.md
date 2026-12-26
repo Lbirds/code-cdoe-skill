@@ -115,8 +115,6 @@ Skill 帮助检查执行和结果的一致性。统计方法是否适合、实�
 | [assets/minimal/](assets/minimal/) · [tests/](tests/) | 可单独运行的合成数据示例与自动化测试 |
 | [scripts/analysis_workflow.py](scripts/analysis_workflow.py) · [工具说明](references/tools.md) | 维护已接入旧版运行工具的项目 |
 
-旧版运行工具需要 Python 3.11+，可检查文件、规划依赖、记录运行状态和恢复部分失败的替换操作。它只用于获准维护的已有工作流，无法隔离脚本任意写入、保证所有文件同时替换或推断未声明的依赖。新模块直接运行 `code.txt`，无需额外的 JSON 配置或状态目录。
-
 ## 许可协议
 
 本项目使用 [MIT 许可证](LICENSE)。
