@@ -2,7 +2,7 @@
 
 让 Claude Code、Codex 或 Hermes Agent 帮你整理、运行和检查 Bash、R、Python 分析。每个可以单独运行和验收的分析阶段放在一个文件夹里，包含输入、脚本、结果和说明。拿到文件夹的人可以知道用了什么数据、怎样运行、哪些结果已经验证。
 
-适用于新建分析、修改脚本、重跑结果、修复图件，以及根据服务器上的脚本和日志恢复分析步骤。只想解释代码、阅读论文或讨论方法时，无需创建目录。
+适用于新建分析、修改脚本、重跑结果、修复图件，以及根据服务器上的脚本和日志恢复分析步骤。
 
 ## 快速上手
 
@@ -18,7 +18,7 @@
 
 `~` 表示用户主目录。只在当前项目使用时，Codex 和 Claude Code 分别使用项目下的 `.agents/skills/` 和 `.claude/skills/`。自定义了 Hermes 主目录或配置档案时，以当前启用的技能目录为准。
 
-安装后新开会话，检查技能列表和实际加载路径。客户端能否自动选择 Skill 取决于配置和模型。也可以直接输入上表的调用命令，再接任务描述。安装 Skill 本身无需厂商 SDK。运行分析时，需要在实际执行环境中准备相应的解释器、软件和依赖包。
+安装后新开会话，使用上表中的命令调用 Skill。运行分析前，请准备相应的解释器和依赖包。
 
 ### 2. 试跑一个例子
 
@@ -31,8 +31,6 @@ python code.txt
 成功后，`output/summary.tsv` 中 A、B 两组各有 2 个样本，均值分别为 **3 和 7**。`output/means.svg` 会显示对应的柱状图。详见[示例说明](assets/minimal/readme.md)。
 
 ### 3. 说清楚要整理还是要运行
-
-下面的提示词可以直接接在调用命令后面。使用时把文件名、目录和方法换成自己的。
 
 **只整理已有材料**
 
@@ -65,7 +63,7 @@ python code.txt
 
 同一项分析及其配图可以放在一起，例如 GWAS 结果表和曼哈顿图。后续若以 GWAS 结果为输入独立运行 COJO，则另建一个阶段。四件套适用于新建或明确要求整理的分析阶段。仅修改代码或重跑已有项目时，优先沿用原入口和目录。
 
-数据表即使是 TXT 也可以是结果。独立图注、文字报告和分析解读放在说明文档中。脚本负责计算和绘图，Agent 检查实际结果后再撰写解读。图中的标题、坐标轴和图例仍属于图件。
+脚本负责计算和绘图。Agent 核对实际结果后，将独立图注、文字报告和分析解读写入 `readme.md`。
 
 ## 如何在另一台电脑运行
 
@@ -81,15 +79,7 @@ python code.txt
 
 ### 环境和依赖
 
-- **R** 会核对实际的 R 版本、启动配置、`.libPaths()`、包版本与加载错误。固定 Rscript 路径也可能加载不同的包库。详见 [R 环境检查与恢复](references/environment.md)。
-- **Python** 会核对实际解释器、venv 或 Conda 环境、模块导入路径和版本。预检可区分找不到模块、导入失败和版本不符。详见 [Python 专项指南](references/python.md)。
-- **混合流程** 需要分别检查所用语言和外部工具。优先复用兼容环境。安装依赖需要批准时，先说明包名、来源、目标环境和操作，恢复后重新检查，再继续已授权的任务。
-
-在 Skill 仓库根目录执行以下命令，可以查看当前 Python 环境，并实际导入两个标准库模块。将模块名换成项目需要的包即可。该工具不安装软件。
-
-```sh
-python scripts/python_environment.py csv pathlib
-```
+运行前，Skill 会检查解释器、软件版本和依赖，优先复用已有的兼容环境。详见 [R 环境指南](references/environment.md) 和 [Python 环境指南](references/python.md)。
 
 ### 输入文件太大怎么办
 
@@ -99,9 +89,9 @@ python scripts/python_environment.py csv pathlib
 
 ## 怎样判断任务完成
 
-分别确认目录整理、入口适配、实际执行和结果验证。只做了语法检查、提交了队列任务，或看见旧图件，都不能证明本次分析成功。运行后要检查退出码、当次生成的文件、表格内容及图件。失败时保留上一次有效结果和必要的诊断证据。
+实际运行后，检查退出码和本次生成的文件，核对表格数据和图件。运行失败时，保留已有结果和诊断信息。
 
-从服务器带回的材料可根据脚本、日志或命令记录恢复有依据的步骤。原始日志保留在来源位置或明确授权的归档位置。缺失的参数应标明，不能从结果倒推。详见[历史分析恢复指南](references/server-snapshot.md)。
+从服务器恢复历史分析时，详见[历史分析恢复指南](references/server-snapshot.md)。
 
 Skill 帮助检查执行和结果的一致性。统计方法是否适合、实验设计是否合理、结论是否得到支持，仍需结合研究问题和证据判断。
 
@@ -113,7 +103,6 @@ Skill 帮助检查执行和结果的一致性。统计方法是否适合、实�
 | [references/agents.md](references/agents.md) · [agents/openai.yaml](agents/openai.yaml) | 客户端集成说明与可选的 Codex 界面信息 |
 | [scripts/python_environment.py](scripts/python_environment.py) · [scripts/r_environment.R](scripts/r_environment.R) | Python 和 R 环境预检工具 |
 | [assets/minimal/](assets/minimal/) · [tests/](tests/) | 可单独运行的合成数据示例与自动化测试 |
-| [scripts/analysis_workflow.py](scripts/analysis_workflow.py) · [工具说明](references/tools.md) | 维护已接入旧版运行工具的项目 |
 
 ## 许可协议
 
